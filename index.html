@@ -2,515 +2,263 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rob Tabatabaei | Smart Operating Systems for Owner-Run Businesses</title>
-<meta name="description" content="I build smart operating systems for owner-run businesses: the follow-ups, briefings and checks that eat your week get handled on schedule, by a system you own. Built by an operator.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rob Tabatabaei | AI Educator, Team Training and Workshops</title>
+<meta name="description" content="Rob Tabatabaei teaches business owners and their teams to use AI safely on real work. Hands-on workshops, ongoing team training and talks across Southern California or online.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#08090A; --panel:#101214; --panel2:#15181B; --line:#23272B;
-  --text:#F2F1EA; --mute:#9CA3A0; --lime:#C8FF3E; --lime-d:#9BD60F; --ember:#FF6B2C;
-  --bone:#F2F1EA; --bone-ink:#0B0C0D;
-  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --paper:#FAF8F3; --paper2:#F1EEE5; --ink:#121414; --ink2:#2A2E2D; --mute:#5E6461; --line:#E1DDD2;
+  --accent:#2F6B4F; --accent-d:#24563F; --lime:#C8FF3E; --night:#0E1110;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
-.tag{color:var(--lime)}
-h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.02}
-h1{font-size:clamp(44px,5.6vw,80px)}
-h2{font-size:clamp(34px,4.8vw,62px)}
-h3{font-size:22px;letter-spacing:-.01em;line-height:1.2}
-.lead{font-size:clamp(18px,1.6vw,21px);color:#C9CCC8;max-width:640px}
-section{padding:112px 0;border-top:1px solid var(--line)}
-.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:16px;padding:16px 26px;border-radius:999px;transition:transform .15s,background .15s,border-color .15s}
-.btn-p{background:var(--lime);color:#0A0B0A}
-.btn-p:hover{background:#D8FF6B;transform:translateY(-2px)}
-.btn-g{border:1px solid #3A4045;color:var(--text)}
-.btn-g:hover{border-color:var(--lime);color:var(--lime)}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.wrap>*{min-width:0}
+@media(max-width:600px){nav .links .btn{display:none}h1{font-size:38px}}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.08}
+h1{font-size:clamp(40px,5.2vw,68px)}
+h2{font-size:clamp(30px,3.8vw,48px)}
+h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:14px}
+.lead{font-size:clamp(18px,1.5vw,20px);color:var(--ink2);max-width:640px}
+section{padding:96px 0;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:16px;padding:15px 24px;border-radius:999px;text-decoration:none;transition:transform .15s,background .15s}
+.btn-p{background:var(--ink);color:var(--paper)}
+.btn-p:hover{background:var(--accent);transform:translateY(-2px)}
+.btn-g{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-g:hover{background:var(--ink);color:var(--paper)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.fine{color:var(--mute);font-size:15px;margin-top:18px}
 
-/* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(8,9,10,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
-.logo i{width:10px;height:10px;background:var(--lime);border-radius:2px;display:block;box-shadow:0 0 18px var(--lime)}
-.links{display:flex;gap:30px;align-items:center;font-size:15px;color:var(--mute)}
-.links a:hover{color:var(--text)}
-.links .btn{padding:10px 18px;font-size:14px}
+nav{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:var(--display);font-weight:700;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;background:var(--accent);border-radius:3px;display:block}
+.links{display:flex;gap:26px;align-items:center;font-size:15px;color:var(--mute)}
+.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+.links .btn{padding:10px 18px;font-size:14px;color:var(--paper)}
 @media(max-width:820px){.links a:not(.btn){display:none}}
 
-/* hero */
-.hero{border-top:0;padding:72px 0 80px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background:
-  radial-gradient(700px 420px at 82% 18%,rgba(200,255,62,.13),transparent 65%),
-  radial-gradient(520px 380px at 8% 92%,rgba(255,107,44,.09),transparent 65%),
-  linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 72px,
-  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/72px 100%;
-  opacity:.55;mask-image:linear-gradient(#000 55%,transparent)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
-.hero h1 em{font-style:normal;color:var(--lime)}
-.hero .lead{margin:28px 0 36px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.fine{margin-top:22px;color:var(--mute);font-size:14.5px;max-width:520px}
-@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+.hero{border-top:0;padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.hero .lead{margin:24px 0 32px}
+.portrait{position:relative}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;display:block;box-shadow:0 30px 70px -35px rgba(18,20,20,.45)}
+.badge{position:absolute;left:-18px;bottom:28px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 16px 40px -20px rgba(0,0,0,.35);font-size:14px;max-width:240px}
+.badge b{font-family:var(--display);display:block;font-size:16px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:420px}.badge{left:12px}}
 
-/* org chart */
-.org{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 40px 90px -40px rgba(200,255,62,.22)}
-.org-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;color:var(--mute)}
-.live{display:flex;align-items:center;gap:8px;color:var(--lime)}
-.live b{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.8s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,255,62,.6)}100%{box-shadow:0 0 0 12px rgba(200,255,62,0)}}
-.node{border:1px solid var(--line);background:#0C0E0F;border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
-.node strong{font-family:var(--display);font-size:16px;display:block}
-.node span{color:var(--mute);font-size:13.5px}
-.node code{font-family:var(--mono);font-size:11px;color:var(--lime);border:1px solid rgba(200,255,62,.3);padding:3px 8px;border-radius:999px;white-space:nowrap}
-.node.owner{background:var(--lime);border-color:var(--lime);color:#0A0B0A}
-.node.owner span{color:#2A3310}.node.owner code{color:#0A0B0A;border-color:rgba(0,0,0,.35)}
-.stem{width:1px;height:16px;background:var(--line);margin:0 auto}
-.kids{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kids .node{flex-direction:column;align-items:flex-start;gap:8px}
-.org-foot{margin-top:16px;color:var(--mute);font-size:13px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.tools span{font-size:13.5px;font-weight:500;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;color:var(--ink2)}
 
-/* strip */
-.strip{padding:0;border-top:1px solid var(--line)}
-.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.stat{padding:34px 24px 34px 0;border-right:1px solid var(--line)}
-.stat+.stat{padding-left:24px}.stat:last-child{border-right:0}
-.stat b{font-family:var(--display);font-size:46px;letter-spacing:-.03em;display:block;line-height:1}
-.stat span{color:var(--mute);font-size:14.5px;display:block;margin-top:8px}
-@media(max-width:820px){.strip .wrap{grid-template-columns:1fr 1fr}.stat{border-bottom:1px solid var(--line)}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+@media(max-width:900px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.card h3{margin-bottom:10px}
+.card p{color:var(--ink2);font-size:16px}
+.num{font-family:var(--display);font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.1em;margin-bottom:14px;display:block}
+.card.dark{background:var(--night);color:var(--paper);border-color:var(--night)}
+.card.dark p{color:#C9CDC9}.card.dark .num{color:var(--lime)}
+.meta{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.card.dark .meta{border-color:#2A2F2D;color:#A6ABA7}
 
-/* head */
-.head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
-.head .mono{display:block;margin-bottom:18px}
-@media(max-width:900px){.head{grid-template-columns:1fr;gap:20px}}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:40px;max-width:760px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.step:before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--paper2);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-weight:700;color:var(--accent)}
+.step p{color:var(--ink2)}
 
-/* explain */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px}
-.card p{color:#B9BDB9;margin-top:12px;font-size:16px}
-.card .mono{color:var(--lime);display:block;margin-bottom:16px}
-.big{font-family:var(--display);font-size:clamp(24px,2.6vw,34px);line-height:1.15;letter-spacing:-.02em}
-.big em{font-style:normal;color:var(--lime)}
-@media(max-width:820px){.two{grid-template-columns:1fr}}
+.trust{background:var(--paper2)}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.rung{padding:26px;border-right:1px solid var(--line)}
+.rung:last-child{border-right:0}
+.rung small{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.rung h3{margin:8px 0}
+.rung p{font-size:15.5px;color:var(--ink2)}
+.rung.on{background:var(--ink);color:var(--paper)}.rung.on p{color:#CFD3CF}.rung.on small{color:var(--lime)}
+@media(max-width:900px){.ladder{grid-template-columns:minmax(0,1fr)}.rung{border-right:0;border-bottom:1px solid var(--line)}}
 
-/* build grid */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.cell{background:var(--ink);padding:32px 28px;transition:background .2s}
-.cell:hover{background:var(--panel)}
-.cell .n{font-family:var(--mono);font-size:12px;color:var(--lime);margin-bottom:20px;display:block}
-.cell p{color:var(--mute);font-size:15.5px;margin-top:10px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.about img{width:100%;border-radius:22px;aspect-ratio:1/1;object-fit:cover}
+.about p{color:var(--ink2);margin-top:16px}
+@media(max-width:900px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about img{max-width:360px}}
 
-/* field proof (light) */
-.field{background:var(--bone);color:var(--bone-ink);border-top:0}
-.field .tag{color:#3F6B00}
-.field .lead{color:#3A3D3A}
-.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-@media(max-width:940px){.field-grid{grid-template-columns:1fr}}
-.flow{display:grid;gap:12px}
-.flow div{border:1px solid #D4D2C6;border-radius:16px;padding:20px 22px;background:#FBFAF4}
-.flow b{font-family:var(--display);font-size:18px;display:block;margin-bottom:4px}
-.flow p{font-size:15.5px;color:#45483F}
-.brief{background:var(--ink);color:var(--text);border-radius:20px;padding:24px;font-size:15px;box-shadow:0 30px 70px -30px rgba(0,0,0,.5)}
-.brief .bh{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:16px}
-.brief p{margin-bottom:12px;color:#D5D8D3}
-.row{display:grid;grid-template-columns:1.1fr 1.4fr auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;align-items:center}
-.pill{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:999px}
-.ok{background:rgba(200,255,62,.14);color:var(--lime)}.warn{background:rgba(255,107,44,.16);color:var(--ember)}
-.sample{font-size:12.5px;color:#6E726C;margin-top:10px}
-.ladder{margin-top:64px}
-.ladder h3{font-size:28px;margin-bottom:8px}
-.ladder>p{color:#45483F;max-width:680px;margin-bottom:26px}
-.rungs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.rung{border-radius:16px;padding:20px 18px;background:#E8E6DA;border:1px solid #D4D2C6;min-height:190px}
-.rung .mono{display:block;margin-bottom:26px;color:#5A5D52}
-.rung b{font-family:var(--display);font-size:17px;display:block;line-height:1.2;margin-bottom:8px}
-.rung p{font-size:14px;color:#45483F;line-height:1.45}
-.rung.on{background:var(--bone-ink);color:var(--text);border-color:var(--bone-ink)}
-.rung.on .mono{color:var(--lime)}.rung.on p{color:#B9BDB9}
-@media(max-width:940px){.rungs{grid-template-columns:1fr}.rung{min-height:0}}
+.faq{max-width:780px;margin-top:40px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font-family:var(--display);font-weight:600;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--accent);font-size:24px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--ink2);margin-top:12px}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.step{border-top:2px solid var(--lime);padding-top:22px}
-.step .mono{color:var(--mute);display:block;margin-bottom:12px}
-.step p{color:var(--mute);font-size:15.5px;margin-top:10px}
-@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.steps{grid-template-columns:1fr}}
-
-/* about */
-.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
-.about p{color:#C2C6C1;margin-bottom:18px}
-.rules{list-style:none;display:grid;gap:12px;margin-top:8px}
-.rules li{padding-left:26px;position:relative;color:#C2C6C1}
-.rules li:before{content:"";position:absolute;left:0;top:11px;width:12px;height:2px;background:var(--lime)}
-@media(max-width:900px){.about{grid-template-columns:1fr}}
-
-/* faq */
-details{border-bottom:1px solid var(--line);padding:22px 0}
-summary{font-family:var(--display);font-size:20px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
-summary:after{content:"+";color:var(--lime);font-size:24px;line-height:1}
-details[open] summary:after{content:"\2212"}
-details p{color:var(--mute);margin-top:12px;max-width:760px}
-
-/* close */
-.close{text-align:center;background:radial-gradient(700px 360px at 50% 100%,rgba(200,255,62,.16),transparent 70%)}
-.close h2{max-width:900px;margin:0 auto 24px}
-.close .lead{margin:0 auto 36px}
-.close .cta{justify-content:center}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-.n.live{display:flex;align-items:center;gap:8px}
-.n.live b{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
-.own{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.own .card h3{margin-top:4px}
-.own .card.hot{background:var(--lime);border-color:var(--lime);color:#0A0B0A}
-.own .card.hot .mono{color:#0A0B0A}.own .card.hot p{color:#26300C}
-@media(max-width:1000px){.own{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.own{grid-template-columns:1fr}}
-.me{margin-top:34px;position:relative;max-width:400px}
-.me img{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--line);filter:saturate(.92) contrast(1.03)}
-.me:before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--lime);border-radius:22px;z-index:-1}
-.me figcaption{position:absolute;left:14px;bottom:14px;background:rgba(8,9,10,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--mute)}
-.me figcaption b{display:block;font-family:var(--display);font-size:16px;color:var(--text)}
-#about{position:relative;z-index:0}
-
-.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chips li{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:#D5D8D3;border:1px solid #2E3337;background:rgba(16,18,20,.7);padding:7px 12px;border-radius:999px}
-.chips li:first-child{border-color:rgba(200,255,62,.5);color:var(--lime)}
-#net{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.console{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 40px 90px -40px rgba(200,255,62,.3);backdrop-filter:blur(6px)}
-.c-top{display:flex;justify-content:space-between;align-items:center;color:var(--mute);padding-bottom:14px;border-bottom:1px solid var(--line)}
-.c-top .live{display:flex;align-items:center;gap:8px;color:var(--lime);white-space:nowrap;flex-shrink:0}
-.c-body{height:372px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:14px 0}
-.msg{max-width:92%;border-radius:14px;padding:11px 14px;font-size:14.5px;line-height:1.45;animation:rise .35s ease both}
-.msg .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--mute);display:block;margin-bottom:4px;text-transform:uppercase}
-.msg.sys{background:#0C0E0F;border:1px solid var(--line);align-self:flex-start}
-.msg.me{background:var(--lime);color:#0A0B0A;align-self:flex-end;font-weight:600}
-.msg.me .t{color:#35400F}
-.msg.ok{border-color:rgba(200,255,62,.45)}
-.acts{display:flex;gap:8px;margin-top:10px}
-.acts button,.c-foot button{font-family:var(--display);font-weight:600;font-size:13.5px;border-radius:999px;padding:8px 16px;cursor:pointer;border:1px solid #3A4045;background:transparent;color:var(--text)}
-.acts .yes{background:var(--lime);border-color:var(--lime);color:#0A0B0A;animation:nudge 1.6s infinite}
-.acts button:disabled{opacity:.35;animation:none;cursor:default}
-.dots{display:inline-flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:blink 1s infinite}
-.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
-.c-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px;font-size:12.5px;color:var(--mute)}
-.c-foot button{font-size:12px;padding:6px 12px}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
-@keyframes nudge{0%{box-shadow:0 0 0 0 rgba(200,255,62,.55)}100%{box-shadow:0 0 0 12px rgba(200,255,62,0)}}
-.step .yours{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--lime);margin-top:14px}
-.offer{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;margin-top:64px;align-items:stretch}
-.offer-l{border:1px solid var(--line);border-radius:22px;padding:34px;background:var(--panel)}
-.inc{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:22px}
-.inc li{color:var(--mute);font-size:15px;line-height:1.5}
-.inc b{display:block;color:var(--text);font-family:var(--display);font-size:17px;margin-bottom:4px}
-.offer-r{background:var(--lime);color:#0A0B0A;border-radius:22px;padding:34px;display:flex;flex-direction:column}
-.offer-r .mono{color:#2A3310}
-.price{font-family:var(--display);font-weight:700;font-size:74px;letter-spacing:-.04em;line-height:1;margin:16px 0 14px}
-.price small{font-size:16px;letter-spacing:0;font-weight:600;margin-left:8px;color:#2A3310}
-.offer-r p{font-size:15px;color:#1E260A}
-.tick{list-style:none;margin:20px 0 26px;display:grid;gap:9px;font-size:15px;font-weight:500}
-.tick li{padding-left:24px;position:relative}
-.tick li:before{content:"";position:absolute;left:0;top:7px;width:12px;height:6px;border-left:2px solid #0A0B0A;border-bottom:2px solid #0A0B0A;transform:rotate(-45deg)}
-.btn-d{background:#0A0B0A;color:var(--lime);margin-top:auto;justify-content:center}
-.btn-d:hover{transform:translateY(-2px)}
-@media(max-width:980px){.offer{grid-template-columns:1fr}.inc{grid-template-columns:1fr}}
-html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-html.js .rv.in{opacity:1;transform:none}
-.cell,.card{position:relative;overflow:hidden}
-.cell:after,.card:after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,-200px) var(--my,-200px),rgba(200,255,62,.13),transparent 70%);pointer-events:none}
-@media(prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none;transition:none}.msg,.acts .yes{animation:none}}
+.close{background:var(--night);color:var(--paper);text-align:center;border-top:0}
+.close .lead{color:#C9CDC9;margin:18px auto 30px}
+.close .btn-p{background:var(--lime);color:var(--night)}
+.close .btn-p:hover{background:#D8FF6B}
+footer{background:var(--night);color:#8E948F;padding:28px 0 40px;font-size:14.5px;border-top:1px solid #222725}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#D6DAD6;text-decoration:none}footer a:hover{color:var(--lime)}
+.soc{display:flex;gap:18px;flex-wrap:wrap}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <a class="logo" href="#top"><i></i>Rob Tabatabaei</a>
+  <a class="logo" href="#top"><i></i>Rob Builds Agents</a>
   <div class="links">
-    <a href="#outcomes">Outcomes</a>
-    <a href="#live">Running today</a>
-    <a href="#build">What I build</a>
-    <a href="#own">Own your data</a>
-    <a href="#field">Field proof</a>
-    <a href="#install">The 21 days</a>
-    <a class="btn btn-p" data-book href="https://cal.com/robert-tabatabaei-swkxug/15min" target="_blank" rel="noopener">Book a call</a>
+    <a href="#training">Training</a><a href="#speaking">Speaking</a><a href="#partner">Partner</a><a href="#about">About</a><a href="#faq">FAQ</a>
+    <a class="btn btn-p" href="#" data-book>Book a call</a>
   </div>
 </div></nav>
 
-<header class="hero" id="top"><canvas id="net" aria-hidden="true"></canvas><div class="wrap">
+<header class="hero" id="top"><div class="wrap">
   <div>
-    <span class="mono tag">The 21-day operations install</span>
-    <h1 style="margin-top:20px">A business that runs <em>without you chasing it</em>.</h1>
-    <p class="lead">I install a dedicated digital operations manager in your business in 21 days. It works inside the apps you already use, learns how you operate, and takes the follow-ups, morning numbers and reminders off your plate. You make the calls. It does the legwork.</p>
+    <span class="eyebrow">AI educator, live trainer and speaker</span>
+    <h1>Get your team confident with AI, safely.</h1>
+    <p class="lead">Most teams have AI tools and no plan for using them. I run hands-on workshops and ongoing training so owners and staff use AI on their real work, with clear rules about what stays private.</p>
     <div class="cta">
-      <a class="btn btn-p" data-book href="https://cal.com/robert-tabatabaei-swkxug/15min" target="_blank" rel="noopener">Book a 15-minute call &rarr;</a>
-      <a class="btn btn-g" href="#install">See the 21 days</a>
+      <a class="btn btn-p" href="#" data-book>Book a 15-minute call</a>
+      <a class="btn btn-g" href="#training">See how training works</a>
     </div>
-    <p class="fine">One call, directly with me. Tell me how your week actually goes. If it is not worth doing for you yet, I will say so.</p>
-    <ul class="chips"><li>$7,500 one-time install</li><li>No mandatory retainer</li><li>Running in 21 days</li><li>You own it outright</li></ul>
+    <p class="fine">In person across Southern California, or live online anywhere.</p>
+    <div class="tools"><span>ChatGPT</span><span>Claude</span><span>Microsoft Copilot</span><span>Gemini</span></div>
   </div>
-
-  <div class="console" id="console" aria-label="Interactive sample of a working day">
-    <div class="c-top"><span class="mono">A day with your operations manager</span><span class="mono live"><b></b><span id="c-clock">6:30 AM</span></span></div>
-    <div class="c-body" id="c-body"></div>
-    <div class="c-foot"><span>Sample day. Names and amounts are made up.</span><button id="c-replay" type="button">Replay</button></div>
+  <div class="portrait">
+    <img src="rob.jpg" alt="Rob Tabatabaei">
+    <div class="badge"><b>Taught by an operator</b>I led real operations before I ever taught AI.</div>
   </div>
 </div></header>
 
-<section class="strip"><div class="wrap">
-  <div class="stat"><b>6 yrs</b><span>leading commercial operations and writing the SOPs</span></div>
-  <div class="stat"><b>2</b><span>indoor growing operations behind my first case study</span></div>
-  <div class="stat"><b>24/7</b><span>my own agent runs around the clock on a machine in my office</span></div>
-  <div class="stat"><b>100%</b><span>of the setup is yours: your accounts, your keys, your files</span></div>
+<section id="problem"><div class="wrap">
+  <span class="eyebrow">The problem</span>
+  <h2>Buying AI is easy. Getting people to use it well is not.</h2>
+  <div class="grid3">
+    <div class="card"><h3>Seats nobody uses</h3><p>Everyone gets a login. Nobody shows them how it fits their job, so they try one vague question, get a bland answer, and go back to doing it by hand.</p></div>
+    <div class="card"><h3>Two kinds of risk</h3><p>Without clear rules, careful people avoid AI completely, and bold people paste sensitive files into it. Both cost you.</p></div>
+    <div class="card"><h3>One-off training fades</h3><p>A single seminar feels great for a week. Then the tools change, work piles up, and old habits come back.</p></div>
+  </div>
 </div></section>
 
-<section id="outcomes"><div class="wrap">
-  <div class="head">
-    <div><span class="mono tag">What changes for you</span><h2>Outcomes first. The technology is my problem.</h2></div>
-    <p class="lead">You do not need another tool to learn. You need the recurring work to stop landing on your desk. This is what owners actually get.</p>
+<section id="training"><div class="wrap">
+  <span class="eyebrow">Workshops and team training</span>
+  <h2>Start with one workshop. Keep the habit going.</h2>
+  <p class="lead" style="margin-top:18px">Every session is hands-on, built around your team's actual work, and runs on the AI tools you already pay for.</p>
+  <div class="grid2">
+    <div class="card dark">
+      <span class="num">START HERE</span>
+      <h3>Team AI Kickoff</h3>
+      <p>I learn how your team works first, then we spend the session on real tasks: writing, research, reports, planning. Your team leaves with simple privacy rules, prompting habits that work, and reusable instructions built together.</p>
+      <div class="meta">Hands-on workshop + a plan for the next 90 days</div>
+    </div>
+    <div class="card">
+      <span class="num">EVERY MONTH</span>
+      <h3>Ongoing Team AI Education</h3>
+      <p>Short monthly sessions that turn early wins into everyday habits as the tools change. Your team gets help when they get stuck, and leadership gets a regular check-in on what's working.</p>
+      <div class="meta">Month to month, after the kickoff</div>
+    </div>
   </div>
   <div class="steps">
-    <div class="step"><span class="mono">Mornings</span><h3>Start the day with answers</h3><p>One short brief before you sit down: what is due, what is late, what needs a decision from you.</p></div>
-    <div class="step"><span class="mono">Follow-through</span><h3>Nothing gets dropped</h3><p>Follow-ups, reminders and checks run on schedule, whether or not anyone remembers them.</p></div>
-    <div class="step"><span class="mono">Control</span><h3>You approve, it does</h3><p>You stay the decision maker. The legwork before and after the decision is handled.</p></div>
-    <div class="step"><span class="mono">Knowledge</span><h3>The business stops living in your head</h3><p>Your procedures, pricing and rules are written down once and used every day.</p></div>
+    <div class="step"><p><b>A short call.</b> You tell me which AI tools you have and where your team gets stuck.</p></div>
+    <div class="step"><p><b>A plan that fits you.</b> I send a one-page agenda built around your team's real work, with clear pricing.</p></div>
+    <div class="step"><p><b>Hands-on learning.</b> Your team practices on their own tasks, not generic demos.</p></div>
   </div>
 </div></section>
 
-<section id="what"><div class="wrap">
-  <div class="head">
-    <div><span class="mono tag">How it works under the hood</span><h2>A chatbot answers questions. An operating system does the work.</h2></div>
-    <p class="lead">Most owners have tried a chatbot as a smart search box. That is one employee with no desk, no job description and no memory of yesterday. An agentic operating system gives it a role, the company's knowledge, a schedule and a set of rules.</p>
-  </div>
-  <div class="two">
-    <div class="card"><span class="mono">The harness</span>
-      <p class="big">The model is the <em>engine</em>. The harness is the <em>car</em>.</p>
-      <p>An engine on a stand makes noise and goes nowhere. The harness (I build on Hermes, an open-source agent framework) adds the steering, brakes and dashboard: memory, tools, schedules, permissions, and the channels your team already uses. Swap the engine later and you keep the car.</p></div>
-    <div class="card"><span class="mono">The operating system</span>
-      <p class="big">An <em>org chart</em> for software, with you at the top.</p>
-      <p>Each agent has one job, the same way you would hire. One runs the front desk. One watches operations. One reviews the others. They share one source of truth, hand work to each other, and stop and ask before anything involving money, outbound messages or deletion.</p></div>
+<section id="speaking"><div class="wrap">
+  <span class="eyebrow">Speaking</span>
+  <h2>A talk your audience actually uses on Monday.</h2>
+  <p class="lead" style="margin-top:18px">Live, practical demos in plain English for owners, managers and teams who want AI to make their week easier, without the hype.</p>
+  <div class="grid3">
+    <div class="card"><h3>Keynote</h3><p>Live demos on everyday work so people leave knowing exactly what to try first.</p></div>
+    <div class="card"><h3>Interactive session</h3><p>A longer hands-on session where your group practices on the tools they already have.</p></div>
+    <div class="card"><h3>Great for</h3><p>Business groups, associations and chambers, owner peer groups, nonprofits, company events and schools.</p></div>
   </div>
 </div></section>
 
-<section id="live"><div class="wrap">
-  <div class="head">
-    <div><span class="mono tag">Running today</span><h2>I am my own first client.</h2></div>
-    <p class="lead">These are not concepts. Each one is running in my own work right now, on a small always-on computer in my office, and each one is something I can install for you.</p>
-  </div>
-  <div class="grid">
-    <div class="cell"><span class="n live"><b></b>LIVE</span><h3>An assistant in your pocket</h3><p>One agent you message like a person. It answers questions, runs errands and reports back, at any hour.</p></div>
-    <div class="cell"><span class="n live"><b></b>LIVE</span><h3>Inbox watch</h3><p>Checks email every hour and only interrupts you when something actually needs you.</p></div>
-    <div class="cell"><span class="n live"><b></b>LIVE</span><h3>A voice line to your agent</h3><p>Call it, talk a decision through, hang up. The call becomes notes and next steps you can pick up later in chat.</p></div>
-    <div class="cell"><span class="n live"><b></b>LIVE</span><h3>Command center</h3><p>A private page on your phone and desktop showing tasks, goals and what the agent is working on. Change it by voice or text.</p></div>
-    <div class="cell"><span class="n live"><b></b>LIVE</span><h3>Daily routines on a timer</h3><p>Briefings, reminders and topic watches run on schedule and stay quiet unless something matters.</p></div>
-    <div class="cell"><span class="n live"><b></b>LIVE</span><h3>Saved content into action</h3><p>Every night it reviews what you bookmarked and pulls out the few things worth acting on.</p></div>
+<section id="why"><div class="wrap">
+  <span class="eyebrow">Why learn from me</span>
+  <h2>I teach what I use every day.</h2>
+  <div class="grid3">
+    <div class="card"><span class="num">01</span><h3>An operator first</h3><p>I spent years leading multiple indoor production facilities. I know what slows a real team down, because I lived it.</p></div>
+    <div class="card"><span class="num">02</span><h3>Proof in my own work</h3><p>I built a team of AI assistants for those operations: a coordinator, specialists, and clear rules for what they can do on their own and what needs a person's approval. It's my case study, and it shapes how I teach.</p></div>
+    <div class="card"><span class="num">03</span><h3>Safe and plain English</h3><p>Privacy rules come first: what never goes into AI, and when private AI that runs on your own computers makes sense. No jargon, no hype.</p></div>
   </div>
 </div></section>
 
-<section id="build"><div class="wrap">
-  <div class="head">
-    <div><span class="mono tag">What I build</span><h2>Six parts. One system.</h2></div>
-    <p class="lead">Every install is shaped around your business, but the parts are the same ones I use and am building out in my own work.</p>
-  </div>
-  <div class="grid">
-    <div class="cell"><span class="n">01 / HARNESS</span><h3>Harness setup</h3><p>Hermes installed, secured and configured on a machine or cloud box you own. Reachable from your phone, Slack, Teams, Telegram or WhatsApp.</p></div>
-    <div class="cell"><span class="n">02 / MEMORY</span><h3>Company memory</h3><p>Your SOPs, pricing, people, vendors and rules in plain files you can read and edit. The agents work from your playbook, not from guesses.</p></div>
-    <div class="cell"><span class="n">03 / ROLES</span><h3>Specialist agents</h3><p>Named agents with written job descriptions and a map of who may read and write what. Clear lanes stop agents from stepping on each other.</p></div>
-    <div class="cell"><span class="n">04 / RULES</span><h3>Guardrails and approvals</h3><p>A permission ladder for every workflow. Routine checks run on their own. Money, messages and equipment wait for a human yes.</p></div>
-    <div class="cell"><span class="n">05 / RHYTHM</span><h3>Scheduled work</h3><p>Morning briefs, inbox watches, follow-up reminders and change alerts. Quiet when nothing changed, so alerts keep meaning something.</p></div>
-    <div class="cell"><span class="n">06 / COST</span><h3>Model routing and privacy</h3><p>The smartest model plans, cheaper models do the volume, and a local model handles what should never leave the building. You see what each one costs.</p></div>
-  </div>
-</div></section>
-
-<section id="own"><div class="wrap">
-  <div class="head">
-    <div><span class="mono tag">Own your data</span><h2>Your business knowledge should not live in someone else's app.</h2></div>
-    <p class="lead">Most AI tools rent you a seat and keep your history on their side. I build the other way around: the system sits on your side of the fence, and the models behind it are suppliers you can change.</p>
-  </div>
-  <div class="own">
-    <div class="card"><span class="mono">Your hardware</span><h3>One always-on box, in your office or your cloud</h3><p>The system runs on a machine you control and your devices are windows into it. Private network between your own devices. Nothing opened to the public internet.</p></div>
-    <div class="card"><span class="mono">Your files</span><h3>Memory you can open and read</h3><p>Everything the agents know about your company sits in plain files you can read, edit, back up and take with you. No proprietary vault.</p></div>
-    <div class="card"><span class="mono">Your keys</span><h3>Your accounts, your logins</h3><p>You pay your providers directly and hold every login. Each device gets its own key, so removing a person is one click, not a lock change.</p></div>
-    <div class="card hot"><span class="mono">Local models</span><h3>For work that should never leave the building</h3><p>Open-source models can run on your own computer with no internet connection at all. I run them on my own hardware and I will tell you plainly where they are good enough for the job and where a cloud model still earns its fee.</p></div>
-  </div>
-</div></section>
-
-<section class="field" id="field"><div class="wrap">
-  <div class="head">
-    <div><span class="mono tag">Case study / indoor agriculture</span><h2>Built where mistakes cost a harvest.</h2></div>
-    <p class="lead">My first case study comes from two indoor growing operations I know from the inside. A crop cycle runs for months, a bad irrigation call shows up weeks later, and the data lives in five places. It is the hardest place I know to put an agent, so it is where I proved the method first.</p>
-  </div>
-
-  <div class="field-grid">
-    <div class="flow">
-      <div><b>1. Map the operation before touching software</b><p>Every room, crop stage, schedule and SOP written down first. Each site gets its own private overlay on top of a reusable core, so one client's data never mixes with another's.</p></div>
-      <div><b>2. Connect read-only</b><p>Climate, substrate and irrigation sensor data, harvest and plant schedules, and the team's morning outlook. The agent can look. It cannot change anything.</p></div>
-      <div><b>3. Separate records from estimates</b><p>The daily room log marks what was actually recorded apart from what a sensor implies. An operator should never mistake a proxy for a fact.</p></div>
-      <div><b>4. Brief, flag, recommend</b><p>One short brief per day, room by room. Anything unusual is flagged with the evidence and a suggested check. A person decides and acts.</p></div>
-    </div>
-
-    <div>
-      <div class="brief">
-        <div class="bh"><span class="mono">Daily operations brief</span><span class="mono">6:10 AM</span></div>
-        <p>7 rooms reviewed. 6 inside target. 1 needs a look before first irrigation.</p>
-        <div class="row"><span>Flower 3 · week 5</span><span>Substrate dried back further overnight than the last 4 days</span><span class="pill warn">CHECK</span></div>
-        <div class="row"><span>Flower 1 · week 2</span><span>Climate held through lights-off</span><span class="pill ok">OK</span></div>
-        <div class="row"><span>Veg 2</span><span>On schedule for transplant Thursday</span><span class="pill ok">OK</span></div>
-        <p style="margin-top:14px;color:#9CA3A0">Suggested check for Flower 3: confirm the last evening shot ran and inspect two emitters. No change made. Awaiting your call.</p>
-      </div>
-      <p class="sample">Sample brief. Room names and values are made up.</p>
-    </div>
-  </div>
-
+<section class="trust" id="next"><div class="wrap">
+  <span class="eyebrow">What comes next</span>
+  <h2>Trust first. Everything else later.</h2>
+  <p class="lead" style="margin-top:18px">No business should hand its data to someone it just met. Training is where we get to know each other. Once your team is confident with AI, some owners ask about going further. That conversation happens when you're ready, not before.</p>
   <div class="ladder">
-    <h3>The permission ladder</h3>
-    <p>Agents earn authority one rung at a time, per task and per site. This is the part most setups skip, and it is the reason an owner can sleep. The case-study build sits at the first two rungs today and stays there until it has earned more.</p>
-    <div class="rungs">
-      <div class="rung"><span class="mono">Rung 0</span><b>Practice data</b><p>Works from historical or simulated inputs. No connection to live systems.</p></div>
-      <div class="rung on"><span class="mono">Rung 1 · building now</span><b>Read-only</b><p>Reads approved sources and reports findings with evidence. Takes no action.</p></div>
-      <div class="rung on"><span class="mono">Rung 2 · building now</span><b>Recommend</b><p>Drafts an action with reasoning and limits. A person approves and carries it out.</p></div>
-      <div class="rung"><span class="mono">Rung 3</span><b>Bounded action</b><p>One approved action, in one room, inside a set range and time window. Aborts on missing data.</p></div>
-      <div class="rung"><span class="mono">Rung 4</span><b>Narrow autonomy</b><p>Repeats only proven, reversible actions with logs, alerts, equipment failsafes and manual override.</p></div>
-    </div>
+    <div class="rung on"><small>Where we start</small><h3>Learn together</h3><p>Workshops, team training and talks. Your team builds skills and good habits.</p></div>
+    <div class="rung"><small>When you're ready</small><h3>AI for your leaders and team</h3><p>Personal AI assistants set up around how your owners and staff actually work.</p></div>
+    <div class="rung"><small>Down the road</small><h3>AI in your operations</h3><p>Private AI systems that handle daily work, with your data kept in-house and clear approval rules.</p></div>
+  </div>
+  <p class="fine">Curious about the later steps? Ask me on a call.</p>
+</div></section>
+
+<section id="partner"><div class="wrap">
+  <span class="eyebrow">Coast to coast</span>
+  <h2>Two educators. One approach.</h2>
+  <p class="lead" style="margin-top:18px">I partner with Thomas Echezabal, an AI educator based in Miami. We talk every day, share what's working in real teams, and teach with the same playbook: practical, privacy-first, on the tools you already pay for.</p>
+  <div class="grid3">
+    <div class="card"><span class="num">WEST COAST</span><h3>Rob Tabatabaei</h3><p>Orange County, California. Operator background: years leading multiple indoor production facilities, and the AI team I built for them.</p></div>
+    <div class="card"><span class="num">EAST COAST</span><h3>Thomas Echezabal</h3><p>Miami, Florida. AI educator, live trainer and speaker who helps teams actually adopt the AI tools they pay for. <a href="https://thomasknows.ai" target="_blank" rel="noopener"><b>thomasknows.ai</b></a></p></div>
+    <div class="card dark"><span class="num">WHAT IT MEANS FOR YOU</span><h3>More than one perspective</h3><p>What your team learns is shaped by what's working for both of us. When the tools change, we both know about it, fast.</p></div>
   </div>
 </div></section>
 
-<section id="install"><div class="wrap">
-  <div class="head">
-    <div><span class="mono tag">The 21-day install</span><h2>Installed like a new hire. Trained like one too.</h2></div>
-    <p class="lead">I start the way I would start in any new operation: walk the floor, find what is slowing you down, write the procedure, then hand the work over. Your calendar stays light.</p>
-  </div>
-  <div class="steps">
-    <div class="step"><span class="mono">Week 1</span><h3>Walk the floor</h3><p>We lock your three workflows and your rules in writing. I connect your tools and build the company memory.</p><p class="yours">Your part: a 60-minute kickoff</p></div>
-    <div class="step"><span class="mono">Week 2</span><h3>Build and prove</h3><p>All three workflows are built and tested on your real work. Each one starts in watch-only mode and has to earn the right to act.</p><p class="yours">Your part: quick preview checks</p></div>
-    <div class="step"><span class="mono">Week 3</span><h3>Train and hand over</h3><p>Two live training sessions on the tasks you actually do. Final permissions locked. You get the written guide.</p><p class="yours">Your part: training and sign-off</p></div>
-    <div class="step"><span class="mono">Days 21 to 51</span><h3>30 days of support</h3><p>I watch every workflow, fix what breaks and tune the rules as you get comfortable.</p><p class="yours">Your part: use it and message me</p></div>
-  </div>
-
-  <div class="offer">
-    <div class="offer-l">
-      <span class="mono tag">What is included</span>
-      <ul class="inc">
-        <li><b>A dedicated operations manager</b>Its own name and role, inside Slack, Teams, WhatsApp or Telegram. Private to you and the people you authorize.</li>
-        <li><b>Three custom workflows</b>Agreed in writing at kickoff, built around your rules, tested on real work and documented.</li>
-        <li><b>Company memory and playbooks</b>Your customers, vendors, pricing and procedures in plain files you own and can edit.</li>
-        <li><b>A permission ladder for every workflow</b>Watch-only first, then recommend, then act inside limits you set. Money, deletions and passwords stay with people.</li>
-        <li><b>Security set up first</b>Written rules, separate access per person, logins kept in your password manager, backups before anything else.</li>
-        <li><b>Two live trainings, a handover guide and 30 days of support</b>So you and your team can run it without me.</li>
-      </ul>
-    </div>
-    <div class="offer-r">
-      <span class="mono">21-day operations install</span>
-      <div class="price">$7,500<small>one-time</small></div>
-      <p>Half reserves your start date. The rest is due at handoff, once all three workflows are built, tested and ready to run.</p>
-      <ul class="tick"><li>No mandatory retainer</li><li>The setup is yours outright</li><li>Runs in your cloud or on a computer in your office</li><li>You pay your own software accounts directly</li></ul>
-      <a class="btn btn-d" data-book href="https://cal.com/robert-tabatabaei-swkxug/15min" target="_blank" rel="noopener">Book a 15-minute call &rarr;</a>
-    </div>
-  </div>
-</div></section>
-
-<section id="about"><div class="wrap about">
-  <div><span class="mono tag">About</span><h2 style="margin-top:18px">I ran the operation before I automated it.</h2>
-    <figure class="me"><img src="rob.jpg" alt="Rob Tabatabaei" width="1024" height="1024"><figcaption><b>Rob Tabatabaei</b><span>Orange County, California</span></figcaption></figure></div>
+<section class="about" id="about"><div class="wrap">
+  <img src="rob.jpg" alt="Rob Tabatabaei">
   <div>
-    <p>I am Rob Tabatabaei, based in Orange County, California. I spent six years leading commercial operations teams in indoor agriculture, writing the SOPs and living with the results. That work became my first case study: I built an agent system around a real operation before offering one to anyone else.</p>
-    <p>I taught myself this by building it, and I use my own system every day: it watches my inbox, takes my calls, keeps my dashboard current and runs my daily routines. I sell what I have already had to make work.</p>
-    <ul class="rules">
-      <li>You own everything. No lock-in, no black box.</li>
-      <li>Passwords and payments stay in human hands.</li>
-      <li>If a cheaper model can do the job, it does.</li>
-      <li>If it is not a fit, I will tell you on the first call.</li>
-    </ul>
+    <span class="eyebrow">About me</span>
+    <h2>Hi, I'm Rob Tabatabaei.</h2>
+    <p>I'm based in Orange County, California. I spent years leading multiple indoor production facilities, and I came to AI the way most owners will: self-taught, no coding background, looking for hours back in the week.</p>
+    <p>Today I teach owners and teams to put AI to work safely, in plain English. My favorite moment is when the biggest skeptic in the room realizes it can take something off their plate tomorrow.</p>
+    <p>I work alongside <a href="#partner"><b>Thomas Echezabal</b></a>, a fellow AI educator in Miami. We compare notes every day and teach with the same approach.</p>
+    <div class="cta" style="margin-top:26px">
+      <a class="btn btn-p" href="#" data-book>Book a 15-minute call</a>
+      <a class="btn btn-g" href="https://www.instagram.com/robbuildsagents/" target="_blank" rel="noopener">Follow @robbuildsagents</a>
+    </div>
   </div>
 </div></section>
 
 <section id="faq"><div class="wrap">
-  <div class="head"><div><span class="mono tag">Questions</span><h2>Straight answers.</h2></div><div></div></div>
-  <details><summary>Why does the install cost $7,500?</summary><p>You are paying for a finished build done by me: three custom workflows tested on your real work, company memory, written security rules, two live trainings and 30 days of support. Half reserves your start date and the rest is due at handoff. After that the setup is yours.</p></details>
-  <details><summary>What happens after the 30 days?</summary><p>You own it and keep running it. There is no mandatory retainer. If you want more workflows later, I quote them separately. Hosting and your own software accounts are billed to you directly.</p></details>
-  <details><summary>What is Hermes, and why build on it?</summary><p>Hermes is an open-source agent framework from Nous Research. It is the harness: memory, tools, schedules, permissions and messaging channels around whichever AI model you choose. Open source means you are not renting your operations from one vendor.</p></details>
-  <details><summary>Will an agent act without asking me?</summary><p>Only where you have said it can. Every workflow starts read-only and moves up the permission ladder as it earns trust. Money, outbound messages, deletions and equipment control wait for a named human.</p></details>
-  <details><summary>Is my data safe?</summary><p>The system runs on accounts and hardware you control, with key-only access and backups set up first. Work that is too sensitive for a cloud model can run on a local model that never leaves your building.</p></details>
-  <details><summary>Do I need to be technical?</summary><p>No. I am an operator who learned this by doing, and I explain it the same way. You talk to your agents in plain English from the apps you already use.</p></details>
-  <details><summary>Who is this for?</summary><p>Owner-run businesses where the owner is the bottleneck and the work repeats: operations-heavy teams of roughly 5 to 15 people. If you are still working out what your process is, we fix that first.</p></details>
+  <span class="eyebrow">Common questions</span>
+  <h2>Straight answers.</h2>
+  <div class="faq">
+    <details><summary>Which AI tools do you teach?</summary><p>The ones your team already pays for: ChatGPT, Claude, Microsoft Copilot or Gemini. You don't need to buy anything new to start.</p></details>
+    <details><summary>Will our company data stay safe?</summary><p>Privacy is the first thing we cover. Your team leaves knowing what is fine to use with AI, what never goes in, and which settings to check. If your work involves sensitive information, we plan around it before anyone types a word.</p></details>
+    <details><summary>Does my team need to be technical?</summary><p>No. I teach in plain English, on your team's everyday work. If you can write an email, you can do this.</p></details>
+    <details><summary>How does pricing work?</summary><p>It depends on your team size and what you book: a workshop, ongoing training, or a talk. After a short call I send a one-page agenda with clear pricing, so you know the full cost before you decide.</p></details>
+    <details><summary>In person or online?</summary><p>Both. In person across Southern California, or live online anywhere.</p></details>
+    <details><summary>Do you also set up AI systems?</summary><p>Some teams ask about that after training. We start with learning, and talk about anything more once you know me and your team is ready.</p></details>
+  </div>
 </div></section>
 
 <section class="close" id="contact"><div class="wrap">
-  <span class="mono tag">Next step</span>
-  <h2 style="margin-top:18px">Find out what your business would hand off first.</h2>
-  <p class="lead">Fifteen minutes, one on one. Bring nothing. You will leave knowing the first workflow I would build and whether it is worth doing now.</p>
-  <div class="cta"><a class="btn btn-p" data-book href="https://cal.com/robert-tabatabaei-swkxug/15min" target="_blank" rel="noopener">Book a call &rarr;</a></div>
-  <p class="fine" style="margin:22px auto 0">Or write to me directly: <a href="mailto:bonafidecatalyst@gmail.com" style="color:var(--lime)">bonafidecatalyst@gmail.com</a></p>
+  <h2>Let's get your team using AI with confidence.</h2>
+  <p class="lead">Tell me which AI tools you have and where your team gets stuck. In 15 minutes we'll sketch what a first workshop could look like.</p>
+  <a class="btn btn-p" href="#" data-book>Book a 15-minute call</a>
+  <p class="fine" style="color:#8E948F">No prep needed. If it's not a fit, I'll tell you.</p>
 </div></section>
 
-<footer><div class="wrap"><span>&copy; 2026 Rob Tabatabaei. Smart operating systems.</span><span><a href="mailto:bonafidecatalyst@gmail.com">bonafidecatalyst@gmail.com</a> · Orange County, California</span></div></footer>
+<footer><div class="wrap">
+  <span>© 2026 Rob Tabatabaei · <a href="mailto:bonafidecatalyst@gmail.com">bonafidecatalyst@gmail.com</a></span>
+  <div class="soc">
+    <a href="https://www.instagram.com/robbuildsagents/" target="_blank" rel="noopener">Instagram @robbuildsagents</a>
+    <a href="https://www.instagram.com/bonafidecatalyst/" target="_blank" rel="noopener">@bonafidecatalyst</a>
+  </div>
+</div></footer>
 
 <script>
-document.documentElement.classList.add("js");
-(function(){
-  // scroll reveal
-  var els=document.querySelectorAll(".head,.card,.cell,.step,.flow>div,.brief,.rung,.offer-l,.offer-r,.me,details,.stat");
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
-    els.forEach(function(el,i){el.classList.add("rv");el.style.transitionDelay=(i%4)*70+"ms";io.observe(el);});
-  }
-  // cursor glow on cards
-  document.querySelectorAll(".cell,.card").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");});c.addEventListener("pointerleave",function(){c.style.setProperty("--mx","-200px");});});
-
-  // hero network
-  var cv=document.getElementById("net"),still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(cv&&cv.getContext){
-    var cx=cv.getContext("2d"),W,H,pts=[],mouse={x:-999,y:-999},dpr=Math.min(window.devicePixelRatio||1,2);
-    function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);var n=Math.round(Math.min(70,W*H/16000));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});}
-    function draw(){cx.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-        var dm=Math.hypot(p.x-mouse.x,p.y-mouse.y);
-        for(var j=i+1;j<pts.length;j++){var q=pts[j],dd=Math.hypot(p.x-q.x,p.y-q.y);if(dd<130){cx.strokeStyle="rgba(200,255,62,"+(.16*(1-dd/130))+")";cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke();}}
-        if(dm<190){cx.strokeStyle="rgba(200,255,62,"+(.55*(1-dm/190))+")";cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mouse.x,mouse.y);cx.stroke();}
-        cx.fillStyle=dm<190?"rgba(200,255,62,.95)":"rgba(200,255,62,.4)";cx.beginPath();cx.arc(p.x,p.y,dm<190?2.4:1.5,0,6.3);cx.fill();}
-      if(!still)requestAnimationFrame(draw);}
-    size();draw();window.addEventListener("resize",size);
-    document.getElementById("top").addEventListener("pointermove",function(e){var r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
-    document.getElementById("top").addEventListener("pointerleave",function(){mouse.x=-999;mouse.y=-999;});
-  }
-
-  // interactive day console
-  var body=document.getElementById("c-body"),clock=document.getElementById("c-clock"),run=0;
-  if(!body)return;
-  function wait(ms,id){return new Promise(function(res){setTimeout(function(){res(id===run);},still?0:ms);});}
-  function add(cls,time,who,html){var m=document.createElement("div");m.className="msg "+cls;m.innerHTML='<span class="t">'+who+" \u00b7 "+time+"</span>"+html;body.appendChild(m);clock.textContent=time;while(body.scrollHeight>body.clientHeight+2&&body.children.length>1)body.removeChild(body.firstChild);return m;}
-  async function sys(id,time,html,cls){var t=add("sys",time,"Operations manager",'<span class="dots"><i></i><i></i><i></i></span>');if(!(await wait(900,id)))return false;t.remove();add("sys "+(cls||""),time,"Operations manager",html);return true;}
-  async function play(){var id=++run;body.innerHTML="";
-    if(!(await wait(500,id)))return;
-    if(!(await sys(id,"6:30 AM","Good morning. Today: 3 meetings, 2 invoices past due, and 1 quote waiting on your review.")))return;
-    if(!(await wait(1500,id)))return;
-    if(!(await sys(id,"9:05 AM",'4 proposals have had no reply in 5 days. I drafted follow-ups from your call notes. Send them?<div class="acts"><button class="yes" type="button" data-a="yes">Approve</button><button type="button" data-a="no">Hold</button></div>')))return;
-    var choice=await new Promise(function(res){body.querySelectorAll(".acts button").forEach(function(b){b.addEventListener("click",function(){res(b.dataset.a);});});});
-    if(id!==run)return;
-    body.querySelectorAll(".acts button").forEach(function(b){b.disabled=true;});
-    add("me","9:06 AM","You",choice==="yes"?"Approved. Send them.":"Hold those. I want to edit first.");
-    if(!(await wait(700,id)))return;
-    if(!(await sys(id,"9:06 AM",choice==="yes"?"Done: 4 follow-ups sent from your inbox and logged. I will remind you Thursday about the largest one.":"Held. The 4 drafts are saved in your documents. Nothing was sent.","ok")))return;
-    if(!(await wait(1700,id)))return;
-    if(!(await sys(id,"2:10 PM","A request came in to wire $3,800 to a vendor. Payments stay with people, so I left that one for you and your bank.")))return;
-    if(!(await wait(1700,id)))return;
-    await sys(id,"5:00 PM","End of day: 11 tasks closed, 0 dropped, 2 waiting on you tomorrow.","ok");
-  }
-  document.getElementById("c-replay").addEventListener("click",play);
-  play();
-})();
-
-// Rob's Cal.com 15-minute event. Change here to update every Book a call button.
 const BOOKING_URL = "https://cal.com/robert-tabatabaei-swkxug/15min";
-if (BOOKING_URL) document.querySelectorAll("[data-book]").forEach(a => { a.href = BOOKING_URL; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll('[data-book]').forEach(a=>{a.href=BOOKING_URL;a.target="_blank";a.rel="noopener";});
 </script>
 </body>
 </html>
